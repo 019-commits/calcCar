@@ -940,7 +940,9 @@ input::placeholder{
 
 </style>
 
-</head>
+<style>
+#photoRatesBtn{border:1px solid rgba(0,234,255,.25);background:rgba(0,234,255,.07);color:#00eaff}
+</style></head>
 
 
 <body>
@@ -1329,6 +1331,7 @@ input::placeholder{
             <div class="manual-actions">
                 <button type="button" class="telegram-button" id="saveRatesBtn">Сохранить курсы</button>
                 <button type="button" class="manual-reset" id="resetRatesBtn">Вернуть значения по умолчанию</button>
+                <button type="button" class="manual-reset" id="photoRatesBtn">📸 Подставить курсы с фото</button>
             </div>
 
             <div id="manualRatesMessage" class="telegram-description"></div>
@@ -1638,17 +1641,17 @@ input::placeholder{
 let RATES = {};
 
 const DEFAULT_MANUAL_RATES = {
-    USD_SWIFT: 87.20,
+    USD_SWIFT: 90.00,
     EUR: 100.2998,
-    USD_IDUBID: 88.70,
-    JPY_SWIFT: 55.30,
-    JPY_INTERNAL: 55.30,
-    JPY_CASH: 55.80,
-    JPY_QR: 55.80,
-    KRW: 63.60,
-    AED: 23.50,
-    CNY: 13.15,
-    THB: 2.70
+    USD_IDUBID: 91.50,
+    JPY_SWIFT: 56.90,
+    JPY_INTERNAL: 56.90,
+    JPY_CASH: 57.30,
+    JPY_QR: 56.90,
+    KRW: 65.10,
+    AED: 23.60,
+    CNY: 13.45,
+    THB: 2.74
 };
 
 const MANUAL_INPUT_IDS = {
@@ -2539,7 +2542,7 @@ function getUtilizationFee({owner, age, engine, power, volume}){
     const idx = old ? 1 : 0;
     const personal = owner === "phys";
 
-    // Электромобили и последовательные гибриды: коэффициент по мощности.
+    // 2026: электромобили / последовательные гибриды.
     if(engine === "ev" || engine === "series_hybrid"){
         const rows = personal ? [
             [80,[0.17,0.26]],[100,[49.56,82.08]],[130,[65.88,95.64]],
@@ -2553,17 +2556,17 @@ function getUtilizationFee({owner, age, engine, power, volume}){
         for(const [limit, coeff] of rows){
             if(power <= limit) return base * coeff[idx];
         }
+        return 0;
     }
 
-    // ДВС. Таблицы 2026 года: до 160 л.с. льгота для личного ввоза
-    // сохраняется при объёме до 3000 см³.
-    const data = [
+    // 2026: ДВС, коэффициенты по объёму и мощности.
+    const groups = [
         {max:1000, p:[
             [160,[0.17,0.26]],[190,[15.36,28.43]],[220,[15.84,29.28]],
-            [250,[16.2,30.12]],[Infinity,[17.28,30.12]]
+            [250,[16.20,30.12]],[Infinity,[17.28,30.12]]
         ], c:[
-            [160,[14.88,27.6]],[190,[15.36,28.43]],[220,[15.84,29.28]],
-            [250,[16.2,30.12]],[Infinity,[17.28,30.12]]
+            [160,[14.88,27.60]],[190,[15.36,28.43]],[220,[15.84,29.28]],
+            [250,[16.20,30.12]],[Infinity,[17.28,30.12]]
         ]},
         {max:2000, p:[
             [160,[0.17,0.26]],[190,[45,74.64]],[220,[47.64,79.2]],[250,[50.52,83.88]],
@@ -2592,145 +2595,33 @@ function getUtilizationFee({owner, age, engine, power, volume}){
             [280,[140.52,207.24]],[310,[144,212.4]],[340,[151.92,217.8]],
             [370,[160.32,224.28]],[400,[169.2,231]],[430,[178.44,237.96]],
             [460,[188.28,245.04]],[500,[198.6,252.48]],[Infinity,[209.52,260.04]]
-        ], c:null},
+        ], c:[
+            [160,[129.2,197.81]],[190,[131.76,200.04]],[220,[134.4,202.2]],[250,[137.16,204.36]],
+            [280,[140.52,207.24]],[310,[144,212.4]],[340,[151.92,217.8]],
+            [370,[160.32,224.28]],[400,[169.2,231]],[430,[178.44,237.96]],
+            [460,[188.28,245.04]],[500,[198.6,252.48]],[Infinity,[209.52,260.04]]
+        ]},
         {max:Infinity, p:[
             [160,[164.53,216.29]],[190,[167.28,219.48]],[220,[170.16,222.84]],[250,[173.04,226.2]],
             [280,[176.52,231.36]],[310,[180,236.64]],[340,[186.36,249.6]],
             [370,[192.88,263.4]],[400,[199.68,277.92]],[430,[206.64,293.16]],
             [460,[213.84,309.36]],[500,[221.28,326.4]],[Infinity,[229.08,344.28]]
-        ], c:null}
+        ], c:[
+            [160,[164.53,216.29]],[190,[167.28,219.48]],[220,[170.16,222.84]],[250,[173.04,226.2]],
+            [280,[176.52,231.36]],[310,[180,236.64]],[340,[186.36,249.6]],
+            [370,[192.88,263.4]],[400,[199.68,277.92]],[430,[206.64,293.16]],
+            [460,[213.84,309.36]],[500,[221.28,326.4]],[Infinity,[229.08,344.28]]
+        ]}
     ];
 
-    const group = data.find(x => volume <= x.max);
-    const rows = personal ? group.p : (group.c || group.p);
+    const group = groups.find(x => volume <= x.max) || groups[groups.length - 1];
+    const rows = personal ? group.p : group.c;
 
     for(const [limit, coeff] of rows){
         if(power <= limit) return base * coeff[idx];
     }
     return 0;
-}){
-
-
-    const base =
-        owner === "legal"
-            ? 150000
-            : 20000;
-
-
-    if(owner === "phys"){
-
-        let loyalty =
-            false;
-
-
-        if(engine === "ev"){
-
-            if(power <= 80){
-
-                loyalty = true;
-
-            }
-
-        }else{
-
-            if(
-                volume <= 3000 &&
-                power <= 160
-            ){
-
-                loyalty = true;
-
-            }
-
-        }
-
-
-        if(loyalty){
-
-            const coefficient =
-                age === "less_3" ||
-                age === "3_5"
-                    ? .17
-                    : .26;
-
-
-            return base * coefficient;
-
-        }
-
-    }
-
-
-    let coefficient;
-
-
-    if(engine === "ev"){
-
-        coefficient =
-            age === "less_3" ||
-            age === "3_5"
-                ? 9.12
-                : 10.10;
-
-    }else if(power <= 160){
-
-        coefficient =
-            age === "less_3" ||
-            age === "3_5"
-                ? 9.12
-                : 10.10;
-
-    }else if(power <= 200){
-
-        coefficient =
-            age === "less_3" ||
-            age === "3_5"
-                ? 17.42
-                : 20.96;
-
-    }else if(power <= 300){
-
-        coefficient =
-            age === "less_3" ||
-            age === "3_5"
-                ? 26.87
-                : 30.28;
-
-    }else if(power <= 400){
-
-        coefficient =
-            age === "less_3" ||
-            age === "3_5"
-                ? 33.14
-                : 45.64;
-
-    }else if(power <= 500){
-
-        coefficient =
-            age === "less_3" ||
-            age === "3_5"
-                ? 39.69
-                : 50.55;
-
-    }else{
-
-        coefficient =
-            age === "less_3" ||
-            age === "3_5"
-                ? 54.90
-                : 96.08;
-
-    }
-
-
-    return base * coefficient;
-
 }
-
-
-/* =========================================================
-   EXPENSE
-========================================================= */
 
 function getExpense(
     amountId,
@@ -2814,7 +2705,7 @@ function calculate(){
     */
 
     const eurRate =
-        Number(RATES.EUR) || 100.2998;
+        inputRateValue("EUR") || Number(RATES.EUR) || DEFAULT_MANUAL_RATES.EUR;
 
 
     const currency =
@@ -3102,7 +2993,7 @@ function calculate(){
     );
 
 
-    if(owner === "legal"){
+    if(owner === "legal" || owner === "resale" || engine === "ev" || engine === "series_hybrid"){
 
         addDetail(
             "Акциз",
@@ -3343,6 +3234,130 @@ function render(data){photos=Array.isArray(data&&data.images)?data.images:[];if(
 async function loadPhotos(){try{const r=await fetch("/api/course-images?limit=7&_="+Date.now(),{cache:"no-store",headers:{"Accept":"application/json"}});if(!r.ok)throw new Error("HTTP "+r.status);render(await r.json())}catch(e){console.warn("Каталог фотографий:",e);status.textContent="Ожидание сервера"}}
 current.addEventListener("click",()=>openPhoto(0));openBtn.addEventListener("click",()=>openPhoto(0));telegramBtn.addEventListener("click",()=>window.open("https://t.me/LoyaltySwift","_blank","noopener"));closeBtn.addEventListener("click",closePhoto);prevBtn.addEventListener("click",()=>openPhoto((photoIndex-1+photos.length)%photos.length));nextBtn.addEventListener("click",()=>openPhoto((photoIndex+1)%photos.length));lightbox.addEventListener("click",e=>{if(e.target===lightbox)closePhoto()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closePhoto();if(e.key==="ArrowLeft"&&lightbox.classList.contains("show"))prevBtn.click();if(e.key==="ArrowRight"&&lightbox.classList.contains("show"))nextBtn.click()});loadPhotos();setInterval(loadPhotos,300000);
 })();
+</script>
+
+
+<script>
+(function(){
+    // OCR читает последнюю фотографию каталога и переносит найденные значения
+    // в ручные поля. Если OCR не доступен, оставляем последние сохранённые курсы.
+    const btn=document.getElementById("photoRatesBtn");
+    const status=document.getElementById("manualRatesMessage");
+    if(!btn) return;
+
+    function setField(id,value){
+        const el=document.getElementById(id);
+        if(el && Number.isFinite(value) && value>0) el.value=value.toFixed(2);
+    }
+
+    function norm(s){
+        return String(s||"")
+            .replace(/,/g,".")
+            .replace(/[|]/g,"1")
+            .replace(/\s+/g," ");
+    }
+
+    function extract(text){
+        const t=norm(text).toUpperCase();
+        const out={};
+
+        function find(re){
+            const m=t.match(re);
+            return m ? Number(m[1]) : 0;
+        }
+
+        // Форматы с фотографии: 1 USD = 90.00, 100 JPY = 56.90, 1000 KRW = 65.10.
+        out.USD_SWIFT=find(/SWIFT[\s\S]{0,80}?1\s*USD\s*=\s*([0-9.]+)/);
+        if(!out.USD_SWIFT) out.USD_SWIFT=find(/SWIFT[\s\S]{0,80}?USD\s*=\s*([0-9.]+)/);
+
+        out.USD_IDUBID=find(/IDUBID[\s\S]{0,80}?1\s*USD\s*=\s*([0-9.]+)/);
+
+        const jpyAll=[...t.matchAll(/100\s*JPY\s*=\s*([0-9.]+)/g)].map(x=>Number(x[1]));
+        if(jpyAll.length){
+            out.JPY_INTERNAL=jpyAll[0];
+            out.JPY_SWIFT=jpyAll[0];
+            if(jpyAll[1]) out.JPY_CASH=jpyAll[1];
+            if(jpyAll[2]) out.JPY_QR=jpyAll[2];
+        }
+
+        out.KRW=find(/1000\s*KRW\s*=\s*([0-9.]+)/);
+        out.AED=find(/1\s*AED\s*=\s*([0-9.]+)/);
+        out.CNY=find(/1\s*CNY\s*=\s*([0-9.]+)/);
+        out.THB=find(/1\s*THB\s*=\s*([0-9.]+)/);
+
+        return out;
+    }
+
+    async function runOCR(){
+        if(!window.Tesseract){
+            status.textContent="OCR загружается…";
+            await new Promise((resolve,reject)=>{
+                const s=document.createElement("script");
+                s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+                s.onload=resolve;s.onerror=reject;document.head.appendChild(s);
+            });
+        }
+
+        const r=await fetch("/api/course-images?limit=1&_="+Date.now(),{cache:"no-store"});
+        if(!r.ok) throw new Error("Фото не получено");
+        const data=await r.json();
+        const item=data.images && data.images[0];
+        if(!item || !item.url) throw new Error("Нет последней фотографии");
+
+        status.textContent="Распознаю курсы с последнего фото…";
+        const result=await Tesseract.recognize(item.url,"rus+eng");
+        const rates=extract(result.data.text);
+
+        let count=0;
+        const map=[
+            ["manualUSD",rates.USD_SWIFT],["manualUSDID",rates.USD_IDUBID],
+            ["manualJPYSWIFT",rates.JPY_SWIFT],["manualJPY",rates.JPY_INTERNAL],
+            ["manualJPYCASH",rates.JPY_CASH],["manualJPYQR",rates.JPY_QR],
+            ["manualKRW",rates.KRW],["manualAED",rates.AED],
+            ["manualCNY",rates.CNY],["manualTHB",rates.THB]
+        ];
+        map.forEach(([id,v])=>{if(v){setField(id,v);count++;}});
+        if(document.getElementById("manualEUR") && !Number(document.getElementById("manualEUR").value))
+            document.getElementById("manualEUR").value=(DEFAULT_MANUAL_RATES.EUR).toFixed(2);
+
+        if(typeof readManualRates==="function"){
+            RATES=readManualRates();
+            updateRatesUI();
+            updateCarRate();
+        }
+        if(typeof saveManualRates==="function") saveManualRates();
+        status.textContent=count ? "✓ Курсы взяты с последнего фото" : "Не удалось распознать курсы";
+    }
+
+    btn.addEventListener("click",async()=>{
+        btn.disabled=true;
+        try{await runOCR();}
+        catch(e){console.error(e);status.textContent="Не удалось прочитать фото. Значения оставлены без изменений."}
+        finally{btn.disabled=false;}
+    });
+
+    // После загрузки каталога автоматически пробуем OCR один раз.
+    setTimeout(()=>{ if(!document.hidden) btn.click(); },1800);
+})();
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+    const b=document.getElementById("calculateBtn");
+    if(b){
+        b.addEventListener("click",function(){
+            try{ calculate(); }
+            catch(e){
+                console.error(e);
+                const box=document.getElementById("errorBox");
+                const res=document.getElementById("results");
+                if(box) box.textContent="Ошибка расчёта: "+(e.message||e);
+                if(res) res.classList.add("visible");
+            }
+        });
+    }
+});
 </script>
 
 </body>
