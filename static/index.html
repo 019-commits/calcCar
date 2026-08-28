@@ -969,6 +969,21 @@ input::placeholder{
 }
 </style>
 
+
+<style>
+.manual-rates-panel{padding:14px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.02)}
+.manual-rates-note{font-size:.78rem;line-height:1.55;color:var(--muted);margin-bottom:14px}
+.manual-rates-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.manual-rate-field{display:block}
+.manual-rate-field>span{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px;font-size:.76rem;font-weight:800}
+.manual-rate-field small{font-size:.64rem;color:var(--muted);font-weight:600}
+.manual-rate-field input{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:rgba(0,0,0,.18);color:inherit;font:inherit;outline:none}
+.manual-rate-field input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(0,234,255,.10)}
+.manual-rates-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.secondary-button{border:1px solid var(--border);background:rgba(255,255,255,.05);color:inherit;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:800}
+@media(max-width:650px){.manual-rates-grid{grid-template-columns:1fr}.manual-rate-field>span{font-size:.72rem}}
+</style>
+
 </head>
 
 
@@ -1000,7 +1015,7 @@ input::placeholder{
     <p class="subtitle">
 
         Калькулятор стоимости автомобиля
-        с актуальными курсами Telegram
+        с ручным управлением курсами
 
     </p>
 
@@ -1298,507 +1313,147 @@ input::placeholder{
 ===================================================== -->
 
 <section class="card">
+  <div class="card-header">
+    <div>
+      <div class="card-title">Курсы валют</div>
+      <div class="card-subtitle">Введите актуальные курсы вручную — калькулятор использует их сразу</div>
+    </div>
+    <span id="manualRatesStatus" class="status success">Сохранено</span>
+  </div>
 
+  <div class="card-body">
+    <div class="manual-rates-panel">
+      <div class="manual-rates-note">
+        <b>Ручной ввод:</b> значения сохраняются в этом браузере автоматически.
+        Для JPY вводите курс за <b>100 JPY</b>, для KRW — за <b>1000 KRW</b>.
+      </div>
 
-    <div class="card-header">
+      <div class="manual-rates-grid">
+        <label class="manual-rate-field">
+          <span>USD SWIFT <small>₽ / 1 USD</small></span>
+          <input id="manual_USD_SWIFT" type="number" step="0.01" min="0" inputmode="decimal">
+        </label>
+        <label class="manual-rate-field">
+          <span>USD IDUBID <small>₽ / 1 USD</small></span>
+          <input id="manual_USD_IDUBID" type="number" step="0.01" min="0" inputmode="decimal">
+        </label>
+        <label class="manual-rate-field">
+          <span>JPY SWIFT <small>₽ / 100 JPY</small></span>
+          <input id="manual_JPY_SWIFT" type="number" step="0.01" min="0" inputmode="decimal">
+        </label>
+        <label class="manual-rate-field">
+          <span>JPY Internal <small>₽ / 100 JPY</small></span>
+          <input id="manual_JPY_INTERNAL" type="number" step="0.01" min="0" inputmode="decimal">
+        </label>
+        <label class="manual-rate-field">
+          <span>JPY AFA Cash <small>₽ / 100 JPY</small></span>
+          <input id="manual_JPY_CASH" type="number" step="0.01" min="0" inputmode="decimal">
+        </label>
+        <label class="manual-rate-field">
+          <span>JPY AFA QR <small>₽ / 100 JPY</small></span>
+          <input id="manual_JPY_QR" type="number" step="0.01" min="0" inputmode="decimal">
+        </label>
+        <label class="manual-rate-field">
+          <span>KRW <small>₽ / 1000 KRW</small></span>
+          <input id="manual_KRW" type="number" step="0.01" min="0" inputmode="decimal">
+        </label>
+        <label class="manual-rate-field">
+          <span>AED <small>₽ / 1 AED</small></span>
+          <input id="manual_AED" type="number" step="0.01" min="0" inputmode="decimal">
+        </label>
+        <label class="manual-rate-field">
+          <span>CNY <small>₽ / 1 CNY</small></span>
+          <input id="manual_CNY" type="number" step="0.01" min="0" inputmode="decimal">
+        </label>
+        <label class="manual-rate-field">
+          <span>THB <small>₽ / 1 THB</small></span>
+          <input id="manual_THB" type="number" step="0.01" min="0" inputmode="decimal">
+        </label>
+      </div>
 
-        <div>
-
-            <div class="card-title">
-                Курсы и расходы
-            </div>
-
-            <div class="card-subtitle">
-                Курсы получаются с Telegram-сервера
-            </div>
-
-        </div>
-
-
-        <span
-            id="rateStatus"
-            class="status loading"
-        >
-            Загрузка
-        </span>
-
+      <div class="manual-rates-actions">
+        <button type="button" class="telegram-button" id="saveManualRates">Сохранить курсы</button>
+        <button type="button" class="secondary-button" id="resetManualRates">Вернуть значения по умолчанию</button>
+      </div>
     </div>
 
-
-    <div class="card-body">
-
-
-        <div class="telegram">
-
-
-            <div class="telegram-top">
-
-
-                <div>
-
-                    <div class="telegram-title">
-                        📱 Telegram
-                    </div>
-
-
-                    <div
-                        id="telegramStatus"
-                        class="telegram-description"
-                    >
-
-                        Подключение к серверу...
-
-                    </div>
-
-                </div>
-
-
-                <button
-                    class="telegram-button"
-                    id="telegramButton"
-                    type="button"
-                    onclick="loadTelegramRates()"
-                >
-
-                    Обновить
-
-                </button>
-
-
-            </div>
-
-
-        </div>
-
-
-        <div class="current-rate">
-
-
-            <div class="rate-caption">
-
-                Текущий курс — RUB
-                за 1 единицу валюты
-
-            </div>
-
-
-            <div
-                id="carRate"
-                class="rate-big"
-            >
-
-                —
-
-            </div>
-
-
-            <div
-                id="rateSource"
-                class="rate-source"
-            >
-
-                Источник: —
-
-            </div>
-
-
-        </div>
-
-
-        <div class="rates-title">
-            Полученные курсы
-        </div>
-
-
-        <div class="rates-grid">
-
-
-            <div class="rate-item">
-
-                <div class="rate-name">
-                    USD SWIFT
-                </div>
-
-                <div
-                    class="rate-number"
-                    id="rateUSD"
-                >
-                    —
-                </div>
-
-            </div>
-
-
-            <div class="rate-item">
-
-                <div class="rate-name">
-                    USD IDUBID
-                </div>
-
-                <div
-                    class="rate-number"
-                    id="rateUSDID"
-                >
-                    —
-                </div>
-
-            </div>
-
-
-            <div class="rate-item">
-
-                <div class="rate-name">
-                    JPY SWIFT
-                </div>
-
-                <div
-                    class="rate-number"
-                    id="rateJPYSWIFT"
-                >
-                    —
-                </div>
-
-            </div>
-
-
-            <div class="rate-item">
-
-                <div class="rate-name">
-                    JPY Internal
-                </div>
-
-                <div
-                    class="rate-number"
-                    id="rateJPY"
-                >
-                    —
-                </div>
-
-            </div>
-
-
-            <div class="rate-item">
-
-                <div class="rate-name">
-                    JPY AFA Cash
-                </div>
-
-                <div
-                    class="rate-number"
-                    id="rateJPYCASH"
-                >
-                    —
-                </div>
-
-            </div>
-
-
-            <div class="rate-item">
-
-                <div class="rate-name">
-                    JPY AFA QR
-                </div>
-
-                <div
-                    class="rate-number"
-                    id="rateJPYQR"
-                >
-                    —
-                </div>
-
-            </div>
-
-
-            <div class="rate-item">
-
-                <div class="rate-name">
-                    KRW
-                </div>
-
-                <div
-                    class="rate-number"
-                    id="rateKRW"
-                >
-                    —
-                </div>
-
-            </div>
-
-
-            <div class="rate-item">
-
-                <div class="rate-name">
-                    AED
-                </div>
-
-                <div
-                    class="rate-number"
-                    id="rateAED"
-                >
-                    —
-                </div>
-
-            </div>
-
-
-            <div class="rate-item">
-
-                <div class="rate-name">
-                    CNY
-                </div>
-
-                <div
-                    class="rate-number"
-                    id="rateCNY"
-                >
-                    —
-                </div>
-
-            </div>
-
-
-            <div class="rate-item">
-
-                <div class="rate-name">
-                    THB
-                </div>
-
-                <div
-                    class="rate-number"
-                    id="rateTHB"
-                >
-                    —
-                </div>
-
-            </div>
-
-
-        </div>
-
-
-        <div
-            class="form-group"
-            style="margin-top:20px"
-        >
-
-            <label>
-                Ручной курс USD
-            </label>
-
-            <input
-                id="manualUSD"
-                type="number"
-                step="0.01"
-                placeholder="Если пусто — Telegram"
-            >
-
-            <div class="telegram-description">
-
-                Если поле заполнено,
-                для USD используется указанный курс.
-
-            </div>
-
-        </div>
-
-
-        <div class="form-group">
-
-            <label>
-                Комиссия компании
-            </label>
-
-
-            <div class="input-with-select">
-
-
-                <input
-                    id="commission"
-                    type="number"
-                    value="50000"
-                    min="0"
-                >
-
-
-                <select id="commissionCurrency">
-
-                    <option value="RUB">
-                        RUB
-                    </option>
-
-                    <option value="USD_SWIFT">
-                        USD
-                    </option>
-
-                    <option value="JPY_INTERNAL">
-                        JPY
-                    </option>
-
-                    <option value="CNY">
-                        CNY
-                    </option>
-
-                    <option value="KRW">
-                        KRW
-                    </option>
-
-                    <option value="AED">
-                        AED
-                    </option>
-
-                    <option value="THB">
-                        THB
-                    </option>
-
-                </select>
-
-
-            </div>
-
-        </div>
-
-
-        <div class="form-group">
-
-            <label>
-                Фрахт
-            </label>
-
-
-            <div class="input-with-select">
-
-
-                <input
-                    id="freight"
-                    type="number"
-                    value="250"
-                    min="0"
-                >
-
-
-                <select id="freightCurrency">
-
-                    <option value="USD_SWIFT">
-                        USD
-                    </option>
-
-                    <option value="RUB">
-                        RUB
-                    </option>
-
-                    <option value="JPY_INTERNAL">
-                        JPY
-                    </option>
-
-                    <option value="CNY">
-                        CNY
-                    </option>
-
-                    <option value="KRW">
-                        KRW
-                    </option>
-
-                    <option value="AED">
-                        AED
-                    </option>
-
-                    <option value="THB">
-                        THB
-                    </option>
-
-                </select>
-
-
-            </div>
-
-        </div>
-
-
-        <div class="form-group">
-
-            <label>
-                СВХ и брокер
-            </label>
-
-
-            <div class="input-with-select">
-
-
-                <input
-                    id="svh"
-                    type="number"
-                    value="70000"
-                    min="0"
-                >
-
-
-                <select id="svhCurrency">
-
-                    <option value="RUB">
-                        RUB
-                    </option>
-
-                    <option value="USD_SWIFT">
-                        USD
-                    </option>
-
-                    <option value="JPY_INTERNAL">
-                        JPY
-                    </option>
-
-                    <option value="CNY">
-                        CNY
-                    </option>
-
-                    <option value="KRW">
-                        KRW
-                    </option>
-
-                    <option value="AED">
-                        AED
-                    </option>
-
-                    <option value="THB">
-                        THB
-                    </option>
-
-                </select>
-
-
-            </div>
-
-        </div>
-
-
-        <div class="info">
-
-            <b>Источник курсов:</b>
-
-            Telegram → Render → API → калькулятор.
-
-            <br><br>
-
-            JPY сервер отдаёт как стоимость
-            <b>за 100 JPY</b>.
-
-            Например:
-
-            <b>55,90 ₽ / 100 JPY</b>.
-
-            Калькулятор автоматически переводит
-            это в <b>0,559 ₽ / 1 JPY</b>.
-
-            <br><br>
-
-            KRW сервер отдаёт за
-            <b>1000 KRW</b>.
-
-        </div>
-
-
+    <div class="rates-title">Текущие курсы в калькуляторе</div>
+    <div class="rates-grid">
+      <div class="rate-item"><div class="rate-name">USD SWIFT</div><div class="rate-number" id="rateUSD">—</div></div>
+      <div class="rate-item"><div class="rate-name">USD IDUBID</div><div class="rate-number" id="rateUSDID">—</div></div>
+      <div class="rate-item"><div class="rate-name">JPY SWIFT</div><div class="rate-number" id="rateJPYSWIFT">—</div></div>
+      <div class="rate-item"><div class="rate-name">JPY Internal</div><div class="rate-number" id="rateJPY">—</div></div>
+      <div class="rate-item"><div class="rate-name">JPY AFA Cash</div><div class="rate-number" id="rateJPYCASH">—</div></div>
+      <div class="rate-item"><div class="rate-name">JPY AFA QR</div><div class="rate-number" id="rateJPYQR">—</div></div>
+      <div class="rate-item"><div class="rate-name">KRW</div><div class="rate-number" id="rateKRW">—</div></div>
+      <div class="rate-item"><div class="rate-name">AED</div><div class="rate-number" id="rateAED">—</div></div>
+      <div class="rate-item"><div class="rate-name">CNY</div><div class="rate-number" id="rateCNY">—</div></div>
+      <div class="rate-item"><div class="rate-name">THB</div><div class="rate-number" id="rateTHB">—</div></div>
     </div>
 
+    <div class="info">
+      <b>Как пользоваться:</b> откройте сайт, внесите новые значения во все нужные поля и нажмите «Сохранить курсы».
+      Калькулятор сразу начнёт использовать новые значения. Автоматическое получение курсов отключено.
+    </div>
+  </div>
 </section>
+
+
+<!-- =====================================================
+     PHOTO CATALOG
+===================================================== -->
+
+<section class="course-catalog" id="courseCatalog">
+  <div class="course-catalog-head">
+    <div>
+      <div class="course-catalog-title">📸 Фотографии курсов Loyalty Swift</div>
+      <div class="course-catalog-subtitle">Новые фотографии из публичного канала появляются автоматически.</div>
+    </div>
+    <div class="course-catalog-status" id="courseCatalogStatus">Загрузка…</div>
+  </div>
+  <div class="course-current" id="courseCurrent" title="Открыть фотографию">
+    <img id="courseCurrentImage" alt="Актуальные курсы" loading="eager">
+    <div class="course-current-meta">
+      <span id="courseCurrentDate">Ожидание обновления…</span>
+      <span class="course-open">Открыть ↗</span>
+    </div>
+  </div>
+  <div class="course-history-title">История публикаций</div>
+  <div class="course-history" id="courseHistory"><div class="course-empty">История курсов появится после первого обновления.</div></div>
+</section>
+
+<div class="course-lightbox" id="courseLightbox">
+  <button class="course-close" id="courseLightboxClose" aria-label="Закрыть">×</button>
+  <img id="courseLightboxImage" alt="Курсы Loyalty Swift">
+</div>
+
+<script>
+(function(){
+  const status=document.getElementById("courseCatalogStatus");
+  const current=document.getElementById("courseCurrentImage");
+  const currentDate=document.getElementById("courseCurrentDate");
+  const history=document.getElementById("courseHistory");
+  const box=document.getElementById("courseLightbox");
+  const light=document.getElementById("courseLightboxImage");
+  const currentWrap=document.getElementById("courseCurrent");
+  function esc(v){return String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));}
+  function openImage(url){if(!url)return;light.src=url;box.classList.add("show");}
+  function closeImage(){box.classList.remove("show");}
+  currentWrap.addEventListener("click",()=>openImage(current.src));
+  document.getElementById("courseLightboxClose").addEventListener("click",closeImage);
+  box.addEventListener("click",e=>{if(e.target===box)closeImage();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeImage();});
+  function render(data){
+    const images=Array.isArray(data?.images)?data.images:[];
+    if(!images.length){status.textContent="Нет публикаций";history.innerHTML='<div class="course-empty">Фотографии курсов пока не загружены.</div>';current.removeAttribute("src");currentDate.textContent="Ожидание первой публикации…";return;}
+    const first=images[0]; current.src=first.url; currentDate.textContent=first.date?"Обновлено: "+first.date:"Последний курс"; status.textContent="Обновлено";
+    history.innerHTML=images.slice(1,7).map(item=>`<div class="course-card" data-url="${esc(item.url)}"><img src="${esc(item.url)}" alt="Курсы ${esc(item.date||"")}" loading="lazy"><div class="course-card-info">${esc(item.date||"Публикация")}</div></div>`).join("");
+    history.querySelectorAll(".course-card").forEach(card=>card.addEventListener("click",()=>openImage(card.dataset.url)));
+  }
+  async function loadCoursePhotos(){try{const r=await fetch("/api/course-images?limit=7&_="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);render(await r.json());}catch(e){console.warn("Каталог курсов:",e);status.textContent="Ожидание API";}}
+  loadCoursePhotos(); setInterval(loadCoursePhotos,5*60*1000);
+})();
+</script>
 
 
 </div>
@@ -2709,34 +2364,6 @@ function getRate(
     }
 
 
-    /*
-       Ручной USD имеет приоритет.
-    */
-
-    if(
-        currency === "USD_SWIFT"
-    ){
-
-        const manual =
-            Number(
-                document.getElementById(
-                    "manualUSD"
-                ).value
-            );
-
-
-        if(
-            Number.isFinite(manual) &&
-            manual > 0
-        ){
-
-            return manual;
-
-        }
-
-    }
-
-
     return (
         Number(
             RATES[currency]
@@ -2810,31 +2437,8 @@ function updateCarRate(){
     }
 
 
-    let sourceText =
-        ratesFromAPI
-            ? "Telegram / API"
-            : "Резерв";
-
-
-    if(
-        currency === "USD_SWIFT" &&
-        Number(
-            document.getElementById(
-                "manualUSD"
-            ).value
-        ) > 0
-    ){
-
-        sourceText =
-            "Вручную";
-
-    }
-
-
     source.textContent =
-        "Источник: " +
-        sourceText +
-        " • " +
+        "Источник: вручную • " +
         currency;
 
 }
@@ -2853,15 +2457,6 @@ document
         updateCarRate
     );
 
-
-document
-    .getElementById(
-        "manualUSD"
-    )
-    .addEventListener(
-        "input",
-        updateCarRate
-    );
 
 
 /* =========================================================
@@ -4030,160 +3625,98 @@ function escapeHtml(
 }
 
 
+
+/* =========================================================
+   MANUAL RATES
+========================================================= */
+
+const MANUAL_RATE_KEYS = [
+    "USD_SWIFT","USD_IDUBID","JPY_SWIFT","JPY_INTERNAL","JPY_CASH",
+    "JPY_QR","KRW","AED","CNY","THB"
+];
+
+const MANUAL_STORAGE_KEY = "loyaltyswift_manual_rates_v2";
+
+function rawFromRate(key, value){
+    const n = Number(value) || 0;
+    if(key.startsWith("JPY")) return n * 100;
+    if(key === "KRW") return n * 1000;
+    return n;
+}
+
+function rateFromRaw(key, value){
+    const n = Number(value) || 0;
+    if(key.startsWith("JPY")) return n / 100;
+    if(key === "KRW") return n / 1000;
+    return n;
+}
+
+function initManualRates(){
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(MANUAL_STORAGE_KEY) || "{}"); } catch(e) {}
+
+    MANUAL_RATE_KEYS.forEach(key => {
+        const input = document.getElementById("manual_" + key);
+        if(!input) return;
+        const raw = saved[key] ?? rawFromRate(key, FALLBACK_RATES[key]);
+        input.value = Number(raw).toFixed(2);
+        input.addEventListener("input", () => {
+            applyManualRates(false);
+        });
+    });
+
+    applyManualRates(false);
+}
+
+function applyManualRates(save){
+    const values = {};
+    MANUAL_RATE_KEYS.forEach(key => {
+        const input = document.getElementById("manual_" + key);
+        const raw = Number(input?.value);
+        if(Number.isFinite(raw) && raw > 0){
+            values[key] = raw;
+            RATES[key] = rateFromRaw(key, raw);
+        }
+    });
+
+    if(save){
+        localStorage.setItem(MANUAL_STORAGE_KEY, JSON.stringify(values));
+        const status = document.getElementById("manualRatesStatus");
+        if(status){ status.textContent = "Сохранено"; status.className = "status success"; }
+    }
+
+    ratesFromAPI = false;
+    updateRatesUI();
+    updateCarRate();
+}
+
+function resetManualRates(){
+    localStorage.removeItem(MANUAL_STORAGE_KEY);
+    MANUAL_RATE_KEYS.forEach(key => {
+        const input = document.getElementById("manual_" + key);
+        if(input) input.value = Number(rawFromRate(key, FALLBACK_RATES[key])).toFixed(2);
+    });
+    applyManualRates(true);
+}
+
 /* =========================================================
    START
 ========================================================= */
 
-document.addEventListener(
-    "DOMContentLoaded",
-    async () => {
-
-
-        /*
-           Сначала показываем резервные значения.
-        */
-
-        updateRatesUI();
-
-        updateCarRate();
-
-
-        /*
-           СРАЗУ запрашиваем настоящий API.
-        */
-
-        await loadTelegramRates();
-
-
-        /*
-           Далее обновляем каждые 10 минут.
-        */
-
-        setInterval(
-
-            loadTelegramRates,
-
-            10 * 60 * 1000
-
-        );
-
-    }
-);
+document.addEventListener("DOMContentLoaded", () => {
+    initManualRates();
+    updateRatesUI();
+    updateCarRate();
+    document.getElementById("saveManualRates")?.addEventListener("click", () => applyManualRates(true));
+    document.getElementById("resetManualRates")?.addEventListener("click", resetManualRates);
+});
 
 
 </script>
 
 
 
-<section class="course-catalog" id="courseCatalog">
-  <div class="course-catalog-head">
-    <div>
-      <div class="course-catalog-title">Курсы Loyalty Swift</div>
-      <div class="course-catalog-subtitle">
-        Фотографии курсов. Новая публикация появляется здесь автоматически.
-      </div>
-    </div>
-    <div class="course-catalog-status" id="courseCatalogStatus">Загрузка…</div>
-  </div>
 
-  <div class="course-current" id="courseCurrent" title="Открыть фотографию">
-    <img id="courseCurrentImage" alt="Актуальные курсы" loading="eager">
-    <div class="course-current-meta">
-      <span id="courseCurrentDate">Ожидание обновления…</span>
-      <span class="course-open">Открыть ↗</span>
-    </div>
-  </div>
-
-  <div class="course-history-title">История публикаций</div>
-  <div class="course-history" id="courseHistory">
-    <div class="course-empty">История курсов появится после первого обновления.</div>
-  </div>
-</section>
-
-<div class="course-lightbox" id="courseLightbox">
-  <button class="course-close" id="courseLightboxClose" aria-label="Закрыть">×</button>
-  <img id="courseLightboxImage" alt="Курсы Loyalty Swift">
-</div>
-
-<script>
-/* ===== Course photo catalog =====
-   Backend endpoint expected:
-   GET /api/course-images
-   Response:
-   { "images":[
-      {"url":"/uploads/course/123.jpg","date":"2026-08-29 15:42","id":"123"}
-   ]}
-   If unavailable, the catalog remains empty without breaking the calculator.
-*/
-(function(){
-  const status=document.getElementById("courseCatalogStatus");
-  const current=document.getElementById("courseCurrentImage");
-  const currentDate=document.getElementById("courseCurrentDate");
-  const history=document.getElementById("courseHistory");
-  const box=document.getElementById("courseLightbox");
-  const light=document.getElementById("courseLightboxImage");
-  const currentWrap=document.getElementById("courseCurrent");
-
-  let images=[];
-
-  function esc(v){
-    return String(v ?? "").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
-  }
-
-  function openImage(url){
-    if(!url) return;
-    light.src=url;
-    box.classList.add("show");
-  }
-  function closeImage(){ box.classList.remove("show"); }
-
-  currentWrap.addEventListener("click",()=>openImage(current.src));
-  document.getElementById("courseLightboxClose").addEventListener("click",closeImage);
-  box.addEventListener("click",e=>{ if(e.target===box) closeImage(); });
-  document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeImage(); });
-
-  function render(data){
-    images=Array.isArray(data?.images) ? data.images : [];
-    if(!images.length){
-      status.textContent="Нет публикаций";
-      history.innerHTML='<div class="course-empty">Фотографии курсов пока не загружены.</div>';
-      current.removeAttribute("src");
-      currentDate.textContent="Ожидание первой публикации…";
-      return;
-    }
-
-    const first=images[0];
-    current.src=first.url;
-    currentDate.textContent=first.date ? "Обновлено: "+first.date : "Последний курс";
-    status.textContent="Обновлено";
-
-    history.innerHTML=images.slice(1,7).map(item=>`
-      <div class="course-card" data-url="${esc(item.url)}">
-        <img src="${esc(item.url)}" alt="Курсы ${esc(item.date||"")}" loading="lazy">
-        <div class="course-card-info">${esc(item.date||"Публикация")}</div>
-      </div>
-    `).join("");
-
-    history.querySelectorAll(".course-card").forEach(card=>{
-      card.addEventListener("click",()=>openImage(card.dataset.url));
-    });
-  }
-
-  async function loadCoursePhotos(){
-    try{
-      const r=await fetch("/api/course-images?limit=7&_="+Date.now(),{cache:"no-store"});
-      if(!r.ok) throw new Error("HTTP "+r.status);
-      render(await r.json());
-    }catch(e){
-      console.warn("Каталог курсов:",e);
-      status.textContent="Ожидание API";
-    }
-  }
-
-  loadCoursePhotos();
-  setInterval(loadCoursePhotos, 5*60*1000);
-})();
-</script>
 </body>
 
 </html>
