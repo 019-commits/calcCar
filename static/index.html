@@ -907,81 +907,37 @@ input::placeholder{
 
 }
 
-</style>
+
+.manual-rates-box{margin-bottom:18px;padding:16px;border:1px solid rgba(0,234,255,.18);border-radius:15px;background:rgba(0,234,255,.035)}
+.manual-rates-head{margin-bottom:13px}
+.manual-rates-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.manual-rates-grid label{margin:0;color:#b7c0cc;font-size:.78rem;font-weight:700}
+.manual-rates-grid small{display:block;color:#697789;font-weight:500;margin-top:2px}
+.manual-rates-grid input{margin-top:6px}
+.manual-actions{display:flex;gap:9px;margin-top:13px;flex-wrap:wrap}
+.manual-actions button{width:auto;min-height:44px}
+.manual-reset{border:1px solid var(--border);background:#1b2530;color:var(--text);padding:10px 14px;border-radius:9px;font-weight:800;cursor:pointer;transition:.2s}
+.manual-reset:hover{background:#253240;transform:translateY(-1px)}
+@media(max-width:550px){.manual-rates-grid{grid-template-columns:1fr}.manual-actions button{width:100%}}
 
 
-<style>
-/* ===== Loyalty Swift photo catalog ===== */
-.course-catalog{
-  margin:24px 0;
-  padding:20px;
-  border:1px solid rgba(0,234,255,.22);
-  border-radius:18px;
-  background:linear-gradient(145deg,rgba(0,234,255,.055),rgba(255,255,255,.018));
-  box-shadow:0 14px 45px rgba(0,0,0,.16);
-}
-.course-catalog-head{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
-  margin-bottom:14px;
-}
-.course-catalog-title{font-size:1.15rem;font-weight:900}
-.course-catalog-subtitle{margin-top:5px;color:var(--muted);font-size:.78rem;line-height:1.45}
-.course-catalog-status{
-  white-space:nowrap;font-size:.72rem;font-weight:800;padding:7px 10px;border-radius:999px;
-  background:rgba(0,234,255,.08);border:1px solid rgba(0,234,255,.18)
-}
-.course-current{
-  position:relative;overflow:hidden;border-radius:15px;background:#070b10;
-  border:1px solid var(--border);cursor:pointer;
-}
-.course-current img{display:block;width:100%;max-height:680px;object-fit:contain;background:#05080c}
-.course-current-meta{
-  display:flex;justify-content:space-between;gap:10px;padding:11px 13px;
-  color:var(--muted);font-size:.72rem;border-top:1px solid var(--border)
-}
-.course-open{color:var(--cyan);font-weight:850}
-.course-history-title{margin:18px 0 10px;font-weight:850;font-size:.9rem}
-.course-history{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
-}
-.course-card{
-  border:1px solid var(--border);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.025);
-  cursor:pointer;transition:.2s;
-}
-.course-card:hover{transform:translateY(-2px);border-color:rgba(0,234,255,.35)}
-.course-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#05080c}
-.course-card-info{padding:8px 9px;font-size:.7rem;color:var(--muted)}
+.course-catalog{margin:22px 0 0;padding:20px;border:1px solid rgba(0,234,255,.20);border-radius:18px;background:linear-gradient(145deg,rgba(0,234,255,.045),rgba(255,255,255,.018));box-shadow:0 14px 45px rgba(0,0,0,.18)}
+.course-catalog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:15px}
+.course-catalog-title{font-size:1.1rem;font-weight:900}.course-catalog-subtitle{margin-top:5px;color:var(--muted);font-size:.78rem;line-height:1.45}
+.course-catalog-status{white-space:nowrap;font-size:.72rem;font-weight:800;padding:7px 10px;border-radius:999px;color:var(--green);background:rgba(0,229,138,.06);border:1px solid rgba(0,229,138,.2)}
+.course-current{position:relative;overflow:hidden;border-radius:15px;background:#05080c;border:1px solid var(--border)}
+.course-current img{display:block;width:100%;max-height:720px;object-fit:contain;background:#05080c;cursor:zoom-in}
+.course-current-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;color:var(--muted);font-size:.72rem;border-top:1px solid var(--border)}
+.course-actions{display:flex;gap:8px;flex-wrap:wrap}.course-photo-btn{border:1px solid rgba(0,234,255,.22);background:rgba(0,234,255,.06);color:var(--cyan);padding:8px 11px;border-radius:9px;font-weight:800;cursor:pointer}.course-photo-btn:hover{background:rgba(0,234,255,.12)}
+.course-history-title{margin:18px 0 10px;font-weight:850;font-size:.9rem}.course-history{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.course-card{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.025);cursor:pointer;transition:.2s}.course-card:hover{transform:translateY(-2px);border-color:rgba(0,234,255,.35)}
+.course-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#05080c}.course-card-info{padding:8px 9px;font-size:.7rem;color:var(--muted)}
 .course-empty{padding:22px;text-align:center;color:var(--muted);font-size:.8rem;border:1px dashed var(--border);border-radius:12px}
-.course-lightbox{
-  position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9999;display:none;
-  align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)
-}
-.course-lightbox.show{display:flex}
-.course-lightbox img{max-width:96vw;max-height:92vh;object-fit:contain;border-radius:10px}
-.course-close{
-  position:fixed;top:15px;right:18px;border:0;background:rgba(255,255,255,.12);
-  color:#fff;border-radius:50%;width:42px;height:42px;font-size:25px;cursor:pointer
-}
-@media(max-width:650px){
-  .course-history{grid-template-columns:repeat(2,1fr)}
-  .course-catalog{padding:14px}
-  .course-catalog-head{flex-direction:column}
-}
-</style>
+.course-lightbox{position:fixed;inset:0;background:rgba(0,0,0,.90);z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}.course-lightbox.show{display:flex}
+.course-lightbox img{max-width:94vw;max-height:88vh;object-fit:contain;border-radius:10px}.course-close{position:fixed;top:15px;right:18px;border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:50%;width:42px;height:42px;font-size:25px;cursor:pointer;z-index:2}
+.course-nav{position:fixed;top:50%;transform:translateY(-50%);border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.45);color:#fff;width:44px;height:52px;border-radius:12px;font-size:24px;cursor:pointer}.course-prev{left:15px}.course-next{right:15px}
+@media(max-width:650px){.course-history{grid-template-columns:repeat(2,1fr)}.course-catalog{padding:14px}.course-catalog-head{flex-direction:column}.course-current-meta{align-items:flex-start;flex-direction:column}}
 
-
-<style>
-.manual-rates-panel{padding:14px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.02)}
-.manual-rates-note{font-size:.78rem;line-height:1.55;color:var(--muted);margin-bottom:14px}
-.manual-rates-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.manual-rate-field{display:block}
-.manual-rate-field>span{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px;font-size:.76rem;font-weight:800}
-.manual-rate-field small{font-size:.64rem;color:var(--muted);font-weight:600}
-.manual-rate-field input{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:rgba(0,0,0,.18);color:inherit;font:inherit;outline:none}
-.manual-rate-field input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(0,234,255,.10)}
-.manual-rates-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.secondary-button{border:1px solid var(--border);background:rgba(255,255,255,.05);color:inherit;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:800}
-@media(max-width:650px){.manual-rates-grid{grid-template-columns:1fr}.manual-rate-field>span{font-size:.72rem}}
 </style>
 
 </head>
@@ -1120,11 +1076,15 @@ input::placeholder{
             <select id="ownerType">
 
                 <option value="phys">
-                    Физическое лицо
+                    Физическое лицо — для личного использования
+                </option>
+
+                <option value="resale">
+                    Физическое лицо — для перепродажи
                 </option>
 
                 <option value="legal">
-                    Юридическое лицо
+                    Юридическое лицо / ИП
                 </option>
 
             </select>
@@ -1313,147 +1273,293 @@ input::placeholder{
 ===================================================== -->
 
 <section class="card">
-  <div class="card-header">
-    <div>
-      <div class="card-title">Курсы валют</div>
-      <div class="card-subtitle">Введите актуальные курсы вручную — калькулятор использует их сразу</div>
-    </div>
-    <span id="manualRatesStatus" class="status success">Сохранено</span>
-  </div>
 
-  <div class="card-body">
-    <div class="manual-rates-panel">
-      <div class="manual-rates-note">
-        <b>Ручной ввод:</b> значения сохраняются в этом браузере автоматически.
-        Для JPY вводите курс за <b>100 JPY</b>, для KRW — за <b>1000 KRW</b>.
-      </div>
 
-      <div class="manual-rates-grid">
-        <label class="manual-rate-field">
-          <span>USD SWIFT <small>₽ / 1 USD</small></span>
-          <input id="manual_USD_SWIFT" type="number" step="0.01" min="0" inputmode="decimal">
-        </label>
-        <label class="manual-rate-field">
-          <span>USD IDUBID <small>₽ / 1 USD</small></span>
-          <input id="manual_USD_IDUBID" type="number" step="0.01" min="0" inputmode="decimal">
-        </label>
-        <label class="manual-rate-field">
-          <span>JPY SWIFT <small>₽ / 100 JPY</small></span>
-          <input id="manual_JPY_SWIFT" type="number" step="0.01" min="0" inputmode="decimal">
-        </label>
-        <label class="manual-rate-field">
-          <span>JPY Internal <small>₽ / 100 JPY</small></span>
-          <input id="manual_JPY_INTERNAL" type="number" step="0.01" min="0" inputmode="decimal">
-        </label>
-        <label class="manual-rate-field">
-          <span>JPY AFA Cash <small>₽ / 100 JPY</small></span>
-          <input id="manual_JPY_CASH" type="number" step="0.01" min="0" inputmode="decimal">
-        </label>
-        <label class="manual-rate-field">
-          <span>JPY AFA QR <small>₽ / 100 JPY</small></span>
-          <input id="manual_JPY_QR" type="number" step="0.01" min="0" inputmode="decimal">
-        </label>
-        <label class="manual-rate-field">
-          <span>KRW <small>₽ / 1000 KRW</small></span>
-          <input id="manual_KRW" type="number" step="0.01" min="0" inputmode="decimal">
-        </label>
-        <label class="manual-rate-field">
-          <span>AED <small>₽ / 1 AED</small></span>
-          <input id="manual_AED" type="number" step="0.01" min="0" inputmode="decimal">
-        </label>
-        <label class="manual-rate-field">
-          <span>CNY <small>₽ / 1 CNY</small></span>
-          <input id="manual_CNY" type="number" step="0.01" min="0" inputmode="decimal">
-        </label>
-        <label class="manual-rate-field">
-          <span>THB <small>₽ / 1 THB</small></span>
-          <input id="manual_THB" type="number" step="0.01" min="0" inputmode="decimal">
-        </label>
-      </div>
+    <div class="card-header">
 
-      <div class="manual-rates-actions">
-        <button type="button" class="telegram-button" id="saveManualRates">Сохранить курсы</button>
-        <button type="button" class="secondary-button" id="resetManualRates">Вернуть значения по умолчанию</button>
-      </div>
+        <div>
+
+            <div class="card-title">
+                Курсы и расходы
+            </div>
+
+            <div class="card-subtitle">
+                Курсы задаются вручную
+            </div>
+
+        </div>
+
+
+        <span
+            id="rateStatus"
+            class="status loading"
+        >
+            Загрузка
+        </span>
+
     </div>
 
-    <div class="rates-title">Текущие курсы в калькуляторе</div>
-    <div class="rates-grid">
-      <div class="rate-item"><div class="rate-name">USD SWIFT</div><div class="rate-number" id="rateUSD">—</div></div>
-      <div class="rate-item"><div class="rate-name">USD IDUBID</div><div class="rate-number" id="rateUSDID">—</div></div>
-      <div class="rate-item"><div class="rate-name">JPY SWIFT</div><div class="rate-number" id="rateJPYSWIFT">—</div></div>
-      <div class="rate-item"><div class="rate-name">JPY Internal</div><div class="rate-number" id="rateJPY">—</div></div>
-      <div class="rate-item"><div class="rate-name">JPY AFA Cash</div><div class="rate-number" id="rateJPYCASH">—</div></div>
-      <div class="rate-item"><div class="rate-name">JPY AFA QR</div><div class="rate-number" id="rateJPYQR">—</div></div>
-      <div class="rate-item"><div class="rate-name">KRW</div><div class="rate-number" id="rateKRW">—</div></div>
-      <div class="rate-item"><div class="rate-name">AED</div><div class="rate-number" id="rateAED">—</div></div>
-      <div class="rate-item"><div class="rate-name">CNY</div><div class="rate-number" id="rateCNY">—</div></div>
-      <div class="rate-item"><div class="rate-name">THB</div><div class="rate-number" id="rateTHB">—</div></div>
+
+    <div class="card-body">
+
+
+        <div class="manual-rates-box">
+
+            <div class="manual-rates-head">
+                <div>
+                    <div class="telegram-title">💱 Курсы валют</div>
+                    <div class="telegram-description">Введите курсы вручную. Они используются в калькуляторе.</div>
+                </div>
+            </div>
+
+            <div class="manual-rates-grid">
+                <label>USD SWIFT<input id="manualUSD" type="number" step="0.0001" min="0"></label>
+                <label>USD IDUBID<input id="manualUSDID" type="number" step="0.0001" min="0"></label>
+                <label>EUR <small>для таможенных платежей</small><input id="manualEUR" type="number" step="0.0001" min="0"></label>
+                <label>JPY SWIFT <small>за 100 JPY</small><input id="manualJPYSWIFT" type="number" step="0.01" min="0"></label>
+                <label>JPY Internal <small>за 100 JPY</small><input id="manualJPY" type="number" step="0.01" min="0"></label>
+                <label>JPY AFA Cash <small>за 100 JPY</small><input id="manualJPYCASH" type="number" step="0.01" min="0"></label>
+                <label>JPY AFA QR <small>за 100 JPY</small><input id="manualJPYQR" type="number" step="0.01" min="0"></label>
+                <label>KRW <small>за 1000 KRW</small><input id="manualKRW" type="number" step="0.01" min="0"></label>
+                <label>AED<input id="manualAED" type="number" step="0.01" min="0"></label>
+                <label>CNY<input id="manualCNY" type="number" step="0.01" min="0"></label>
+                <label>THB<input id="manualTHB" type="number" step="0.01" min="0"></label>
+            </div>
+
+            <div class="manual-actions">
+                <button type="button" class="telegram-button" id="saveRatesBtn">Сохранить курсы</button>
+                <button type="button" class="manual-reset" id="resetRatesBtn">Вернуть значения по умолчанию</button>
+            </div>
+
+            <div id="manualRatesMessage" class="telegram-description"></div>
+        </div>
+
+        <div class="current-rate">
+            <div class="rate-caption">Текущий курс — RUB за 1 единицу валюты</div>
+            <div id="carRate" class="rate-big">—</div>
+            <div id="rateSource" class="rate-source">Источник: вручную</div>
+        </div>
+
+        <div class="rates-title">Текущие курсы</div>
+        <div class="rates-grid">
+            <div class="rate-item"><div class="rate-name">USD SWIFT</div><div class="rate-number" id="rateUSD">—</div></div>
+            <div class="rate-item"><div class="rate-name">EUR</div><div class="rate-number" id="rateEUR">—</div></div>
+            <div class="rate-item"><div class="rate-name">USD IDUBID</div><div class="rate-number" id="rateUSDID">—</div></div>
+            <div class="rate-item"><div class="rate-name">JPY SWIFT</div><div class="rate-number" id="rateJPYSWIFT">—</div></div>
+            <div class="rate-item"><div class="rate-name">JPY Internal</div><div class="rate-number" id="rateJPY">—</div></div>
+            <div class="rate-item"><div class="rate-name">JPY AFA Cash</div><div class="rate-number" id="rateJPYCASH">—</div></div>
+            <div class="rate-item"><div class="rate-name">JPY AFA QR</div><div class="rate-number" id="rateJPYQR">—</div></div>
+            <div class="rate-item"><div class="rate-name">KRW</div><div class="rate-number" id="rateKRW">—</div></div>
+            <div class="rate-item"><div class="rate-name">AED</div><div class="rate-number" id="rateAED">—</div></div>
+            <div class="rate-item"><div class="rate-name">CNY</div><div class="rate-number" id="rateCNY">—</div></div>
+            <div class="rate-item"><div class="rate-name">THB</div><div class="rate-number" id="rateTHB">—</div></div>
+        </div>
+
+        <div class="form-group">
+
+            <label>
+                Комиссия компании
+            </label>
+
+
+            <div class="input-with-select">
+
+
+                <input
+                    id="commission"
+                    type="number"
+                    value="50000"
+                    min="0"
+                >
+
+
+                <select id="commissionCurrency">
+
+                    <option value="RUB">
+                        RUB
+                    </option>
+
+                    <option value="USD_SWIFT">
+                        USD
+                    </option>
+
+                    <option value="JPY_INTERNAL">
+                        JPY
+                    </option>
+
+                    <option value="CNY">
+                        CNY
+                    </option>
+
+                    <option value="KRW">
+                        KRW
+                    </option>
+
+                    <option value="AED">
+                        AED
+                    </option>
+
+                    <option value="THB">
+                        THB
+                    </option>
+
+                </select>
+
+
+            </div>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Фрахт
+            </label>
+
+
+            <div class="input-with-select">
+
+
+                <input
+                    id="freight"
+                    type="number"
+                    value="250"
+                    min="0"
+                >
+
+
+                <select id="freightCurrency">
+
+                    <option value="USD_SWIFT">
+                        USD
+                    </option>
+
+                    <option value="RUB">
+                        RUB
+                    </option>
+
+                    <option value="JPY_INTERNAL">
+                        JPY
+                    </option>
+
+                    <option value="CNY">
+                        CNY
+                    </option>
+
+                    <option value="KRW">
+                        KRW
+                    </option>
+
+                    <option value="AED">
+                        AED
+                    </option>
+
+                    <option value="THB">
+                        THB
+                    </option>
+
+                </select>
+
+
+            </div>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                СВХ и брокер
+            </label>
+
+
+            <div class="input-with-select">
+
+
+                <input
+                    id="svh"
+                    type="number"
+                    value="70000"
+                    min="0"
+                >
+
+
+                <select id="svhCurrency">
+
+                    <option value="RUB">
+                        RUB
+                    </option>
+
+                    <option value="USD_SWIFT">
+                        USD
+                    </option>
+
+                    <option value="JPY_INTERNAL">
+                        JPY
+                    </option>
+
+                    <option value="CNY">
+                        CNY
+                    </option>
+
+                    <option value="KRW">
+                        KRW
+                    </option>
+
+                    <option value="AED">
+                        AED
+                    </option>
+
+                    <option value="THB">
+                        THB
+                    </option>
+
+                </select>
+
+
+            </div>
+
+        </div>
+
+
+        <div class="info" style="margin-top:14px">
+            <b>Расчётная логика 2026:</b>
+            таможенный сбор, пошлина, акциз, НДС и утилизационный сбор
+            рассчитаны по опубликованным ставкам Calcus; курсы валют
+            задаются вручную. Перед реальным оформлением сумму нужно
+            сверять со ставками на дату оформления.
+        </div>
+
+        <div class="info">
+
+            <b>Источник курсов:</b>
+
+            Ручной ввод → калькулятор.
+
+            <br><br>
+
+            JPY сервер отдаёт как стоимость
+            <b>за 100 JPY</b>.
+
+            Например:
+
+            <b>55,90 ₽ / 100 JPY</b>.
+
+            Калькулятор автоматически переводит
+            это в <b>0,559 ₽ / 1 JPY</b>.
+
+            <br><br>
+
+            KRW сервер отдаёт за
+            <b>1000 KRW</b>.
+
+        </div>
+
+
     </div>
 
-    <div class="info">
-      <b>Как пользоваться:</b> откройте сайт, внесите новые значения во все нужные поля и нажмите «Сохранить курсы».
-      Калькулятор сразу начнёт использовать новые значения. Автоматическое получение курсов отключено.
-    </div>
-  </div>
 </section>
-
-
-<!-- =====================================================
-     PHOTO CATALOG
-===================================================== -->
-
-<section class="course-catalog" id="courseCatalog">
-  <div class="course-catalog-head">
-    <div>
-      <div class="course-catalog-title">📸 Фотографии курсов Loyalty Swift</div>
-      <div class="course-catalog-subtitle">Новые фотографии из публичного канала появляются автоматически.</div>
-    </div>
-    <div class="course-catalog-status" id="courseCatalogStatus">Загрузка…</div>
-  </div>
-  <div class="course-current" id="courseCurrent" title="Открыть фотографию">
-    <img id="courseCurrentImage" alt="Актуальные курсы" loading="eager">
-    <div class="course-current-meta">
-      <span id="courseCurrentDate">Ожидание обновления…</span>
-      <span class="course-open">Открыть ↗</span>
-    </div>
-  </div>
-  <div class="course-history-title">История публикаций</div>
-  <div class="course-history" id="courseHistory"><div class="course-empty">История курсов появится после первого обновления.</div></div>
-</section>
-
-<div class="course-lightbox" id="courseLightbox">
-  <button class="course-close" id="courseLightboxClose" aria-label="Закрыть">×</button>
-  <img id="courseLightboxImage" alt="Курсы Loyalty Swift">
-</div>
-
-<script>
-(function(){
-  const status=document.getElementById("courseCatalogStatus");
-  const current=document.getElementById("courseCurrentImage");
-  const currentDate=document.getElementById("courseCurrentDate");
-  const history=document.getElementById("courseHistory");
-  const box=document.getElementById("courseLightbox");
-  const light=document.getElementById("courseLightboxImage");
-  const currentWrap=document.getElementById("courseCurrent");
-  function esc(v){return String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));}
-  function openImage(url){if(!url)return;light.src=url;box.classList.add("show");}
-  function closeImage(){box.classList.remove("show");}
-  currentWrap.addEventListener("click",()=>openImage(current.src));
-  document.getElementById("courseLightboxClose").addEventListener("click",closeImage);
-  box.addEventListener("click",e=>{if(e.target===box)closeImage();});
-  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeImage();});
-  function render(data){
-    const images=Array.isArray(data?.images)?data.images:[];
-    if(!images.length){status.textContent="Нет публикаций";history.innerHTML='<div class="course-empty">Фотографии курсов пока не загружены.</div>';current.removeAttribute("src");currentDate.textContent="Ожидание первой публикации…";return;}
-    const first=images[0]; current.src=first.url; currentDate.textContent=first.date?"Обновлено: "+first.date:"Последний курс"; status.textContent="Обновлено";
-    history.innerHTML=images.slice(1,7).map(item=>`<div class="course-card" data-url="${esc(item.url)}"><img src="${esc(item.url)}" alt="Курсы ${esc(item.date||"")}" loading="lazy"><div class="course-card-info">${esc(item.date||"Публикация")}</div></div>`).join("");
-    history.querySelectorAll(".course-card").forEach(card=>card.addEventListener("click",()=>openImage(card.dataset.url)));
-  }
-  async function loadCoursePhotos(){try{const r=await fetch("/api/course-images?limit=7&_="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);render(await r.json());}catch(e){console.warn("Каталог курсов:",e);status.textContent="Ожидание API";}}
-  loadCoursePhotos(); setInterval(loadCoursePhotos,5*60*1000);
-})();
-</script>
 
 
 </div>
@@ -1504,6 +1610,14 @@ input::placeholder{
 </section>
 
 
+
+<section class="card course-catalog" id="courseCatalog">
+<div class="course-catalog-head"><div><div class="course-catalog-title">📸 Фотографии курсов Loyalty Swift</div><div class="course-catalog-subtitle">Фотографии из публичного Telegram-канала. Новые публикации подхватываются автоматически сервером.</div></div><div class="course-catalog-status" id="courseCatalogStatus">Загрузка…</div></div>
+<div class="course-current" id="courseCurrent"><img id="courseCurrentImage" alt="Актуальные курсы Loyalty Swift" loading="eager"><div class="course-current-meta"><span id="courseCurrentDate">Загрузка фотографии…</span><div class="course-actions"><button class="course-photo-btn" id="courseOpenBtn" type="button">Открыть фото</button><button class="course-photo-btn" id="courseTelegramBtn" type="button">Открыть Telegram</button></div></div></div>
+<div class="course-history-title">Предыдущие публикации</div><div class="course-history" id="courseHistory"><div class="course-empty">Загрузка истории…</div></div>
+</section>
+<div class="course-lightbox" id="courseLightbox"><button class="course-close" id="courseLightboxClose" aria-label="Закрыть">×</button><button class="course-nav course-prev" id="coursePrev" aria-label="Предыдущее">‹</button><img id="courseLightboxImage" alt="Курсы Loyalty Swift"><button class="course-nav course-next" id="courseNext" aria-label="Следующее">›</button></div>
+
 <footer class="footer">
 
     CalcCardash.ru • Расчёт стоимости автомобиля
@@ -1518,57 +1632,94 @@ input::placeholder{
 
 
 /* =========================================================
-   API
+   MANUAL RATES
 ========================================================= */
 
-/*
-   ЭТО ГЛАВНОЕ.
+let RATES = {};
 
-   Сервер реально имеет этот endpoint:
-
-   /api/rates
-*/
-
-const API_URL =
-    "/api/rates";
-
-
-/* =========================================================
-   FALLBACK
-========================================================= */
-
-const FALLBACK_RATES = {
-
-    JPY_INTERNAL:0.5530,
-
-    JPY_SWIFT:0.5530,
-
-    JPY_CASH:0.5580,
-
-    JPY_QR:0.5580,
-
-    CNY:13.15,
-
-    KRW:0.0636,
-
-    THB:2.70,
-
-    AED:23.50,
-
-    USD_SWIFT:87.20,
-
-    USD_IDUBID:88.70
-
+const DEFAULT_MANUAL_RATES = {
+    USD_SWIFT: 87.20,
+    EUR: 100.2998,
+    USD_IDUBID: 88.70,
+    JPY_SWIFT: 55.30,
+    JPY_INTERNAL: 55.30,
+    JPY_CASH: 55.80,
+    JPY_QR: 55.80,
+    KRW: 63.60,
+    AED: 23.50,
+    CNY: 13.15,
+    THB: 2.70
 };
 
-
-let RATES = {
-    ...FALLBACK_RATES
+const MANUAL_INPUT_IDS = {
+    USD_SWIFT:'manualUSD', USD_IDUBID:'manualUSDID', EUR:'manualEUR', JPY_SWIFT:'manualJPYSWIFT',
+    JPY_INTERNAL:'manualJPY', JPY_CASH:'manualJPYCASH', JPY_QR:'manualJPYQR',
+    KRW:'manualKRW', AED:'manualAED', CNY:'manualCNY', THB:'manualTHB'
 };
 
+function inputRateValue(key){
+    const el=document.getElementById(MANUAL_INPUT_IDS[key]);
+    const n=el ? Number(String(el.value).replace(',','.')) : 0;
+    if(!Number.isFinite(n) || n<=0) return 0;
+    if(key.startsWith('JPY')) return n/100;
+    if(key==='KRW') return n/1000;
+    return n;
+}
 
-let ratesFromAPI = false;
+function readManualRates(){
+    const result={};
+    for(const key of Object.keys(MANUAL_INPUT_IDS)){
+        const value=inputRateValue(key);
+        result[key]=value>0 ? value : normalizeRate(DEFAULT_MANUAL_RATES[key],key);
+    }
+    return result;
+}
 
+function rawDisplayRate(key, normalized){
+    if(key.startsWith('JPY')) return normalized*100;
+    if(key==='KRW') return normalized*1000;
+    return normalized;
+}
+
+function saveManualRates(){
+    const raw={};
+    for(const key of Object.keys(MANUAL_INPUT_IDS)){
+        const el=document.getElementById(MANUAL_INPUT_IDS[key]);
+        const n=el ? Number(String(el.value).replace(',','.')) : 0;
+        raw[key]=(Number.isFinite(n) && n>0) ? n : DEFAULT_MANUAL_RATES[key];
+    }
+    localStorage.setItem('loyaltyswift_manual_rates',JSON.stringify(raw));
+    RATES=readManualRates();
+    updateRatesUI();
+    updateCarRate();
+    showManualMessage('✓ Курсы сохранены');
+}
+
+function loadManualRates(){
+    let raw=DEFAULT_MANUAL_RATES;
+    try{
+        const saved=JSON.parse(localStorage.getItem('loyaltyswift_manual_rates')||'null');
+        if(saved && typeof saved==='object') raw={...DEFAULT_MANUAL_RATES,...saved};
+    }catch(e){}
+    for(const key of Object.keys(MANUAL_INPUT_IDS)){
+        const el=document.getElementById(MANUAL_INPUT_IDS[key]);
+        if(el) el.value=rawDisplayRate(key,normalizeRate(raw[key],key)).toFixed(2);
+    }
+    RATES=readManualRates();
+}
+
+function resetManualRates(){
+    localStorage.removeItem('loyaltyswift_manual_rates');
+    loadManualRates();
+    updateRatesUI();
+    updateCarRate();
+    showManualMessage('✓ Возвращены значения по умолчанию');
+}
+
+function showManualMessage(text){
+    const el=document.getElementById('manualRatesMessage');
+    if(el){ el.textContent=text; setTimeout(()=>{if(el.textContent===text)el.textContent='';},2500); }
+}
 
 /* =========================================================
    NORMALIZE RATE
@@ -1679,484 +1830,6 @@ function validRate(
 /* =========================================================
    LOAD TELEGRAM RATES
 ========================================================= */
-
-async function loadTelegramRates(){
-
-    const status =
-        document.getElementById(
-            "rateStatus"
-        );
-
-
-    const telegramStatus =
-        document.getElementById(
-            "telegramStatus"
-        );
-
-
-    const button =
-        document.getElementById(
-            "telegramButton"
-        );
-
-
-    button.disabled = true;
-
-    button.textContent =
-        "Загрузка...";
-
-
-    status.textContent =
-        "Загрузка";
-
-    status.className =
-        "status loading";
-
-
-    telegramStatus.textContent =
-        "Получаем актуальные курсы с Render API...";
-
-
-    try{
-
-
-        /*
-           Таймаут 15 секунд.
-
-           Если Render долго просыпается,
-           сайт не зависает навсегда.
-        */
-
-        const controller =
-            new AbortController();
-
-
-        const timeout =
-            setTimeout(
-                () => {
-                    controller.abort();
-                },
-                15000
-            );
-
-
-        /*
-           Timestamp полностью отключает
-           использование старого cache.
-        */
-
-        const url =
-            API_URL +
-            "?t=" +
-            Date.now();
-
-
-        console.log(
-            "Запрос курсов:",
-            url
-        );
-
-
-        const response =
-            await fetch(
-                url,
-                {
-                    method:"GET",
-
-                    mode:"cors",
-
-                    cache:"no-store",
-
-                    credentials:"omit",
-
-                    headers:{
-                        "Accept":
-                            "application/json"
-                    },
-
-                    signal:
-                        controller.signal
-                }
-            );
-
-
-        clearTimeout(timeout);
-
-
-        console.log(
-            "HTTP статус API:",
-            response.status
-        );
-
-
-        if(!response.ok){
-
-            throw new Error(
-                "HTTP " +
-                response.status
-            );
-
-        }
-
-
-        const data =
-            await response.json();
-
-
-        console.log(
-            "Полный ответ API:",
-            data
-        );
-
-
-        /*
-           Проверяем API.
-        */
-
-        if(
-            !data ||
-            data.success !== true ||
-            !data.rates ||
-            typeof data.rates !== "object"
-        ){
-
-            throw new Error(
-                "API вернул неправильный формат"
-            );
-
-        }
-
-
-        const r =
-            data.rates;
-
-
-        console.log(
-            "Полученные rates:",
-            r
-        );
-
-
-        /* =================================================
-           USD
-        ================================================= */
-
-        RATES.USD_SWIFT =
-            validRate(
-
-                normalizeRate(
-                    r.USD ??
-                    r.USD_SWIFT,
-                    "USD_SWIFT"
-                ),
-
-                FALLBACK_RATES.USD_SWIFT
-
-            );
-
-
-        RATES.USD_IDUBID =
-            validRate(
-
-                normalizeRate(
-                    r.USD_IDUBID,
-                    "USD_IDUBID"
-                ),
-
-                FALLBACK_RATES.USD_IDUBID
-
-            );
-
-
-        /* =================================================
-           JPY SWIFT
-        ================================================= */
-
-        RATES.JPY_SWIFT =
-            validRate(
-
-                normalizeRate(
-                    r.JPY_SWIFT ??
-                    r.JPY,
-                    "JPY_SWIFT"
-                ),
-
-                FALLBACK_RATES.JPY_SWIFT
-
-            );
-
-
-        /* =================================================
-           JPY INTERNAL
-        ================================================= */
-
-        RATES.JPY_INTERNAL =
-            validRate(
-
-                normalizeRate(
-                    r.JPY_INTERNAL ??
-                    r.JPY ??
-                    r.JPY_SWIFT,
-                    "JPY_INTERNAL"
-                ),
-
-                FALLBACK_RATES.JPY_INTERNAL
-
-            );
-
-
-        /* =================================================
-           JPY AFA CASH
-
-           Серверное имя:
-
-           JPY_AFA_CASH
-        ================================================= */
-
-        const afaCash =
-            normalizeRate(
-                r.JPY_AFA_CASH ??
-                r.JPY_AFA ??
-                r.JPY_CASH,
-                "JPY_CASH"
-            );
-
-
-        /*
-           Если сервер реально прислал значение —
-           используем его.
-
-           Если null —
-           используем fallback.
-        */
-
-        RATES.JPY_CASH =
-            validRate(
-                afaCash,
-                FALLBACK_RATES.JPY_CASH
-            );
-
-
-        /* =================================================
-           JPY AFA QR
-        ================================================= */
-
-        const afaQR =
-            normalizeRate(
-                r.JPY_AFA_QR ??
-                r.JPY_QR,
-                "JPY_QR"
-            );
-
-
-        RATES.JPY_QR =
-            validRate(
-                afaQR,
-                FALLBACK_RATES.JPY_QR
-            );
-
-
-        /* =================================================
-           CNY
-        ================================================= */
-
-        RATES.CNY =
-            validRate(
-
-                normalizeRate(
-                    r.CNY,
-                    "CNY"
-                ),
-
-                FALLBACK_RATES.CNY
-
-            );
-
-
-        /* =================================================
-           KRW
-        ================================================= */
-
-        RATES.KRW =
-            validRate(
-
-                normalizeRate(
-                    r.KRW,
-                    "KRW"
-                ),
-
-                FALLBACK_RATES.KRW
-
-            );
-
-
-        /* =================================================
-           AED
-        ================================================= */
-
-        RATES.AED =
-            validRate(
-
-                normalizeRate(
-                    r.AED,
-                    "AED"
-                ),
-
-                FALLBACK_RATES.AED
-
-            );
-
-
-        /* =================================================
-           THB
-        ================================================= */
-
-        RATES.THB =
-            validRate(
-
-                normalizeRate(
-                    r.THB,
-                    "THB"
-                ),
-
-                FALLBACK_RATES.THB
-
-            );
-
-
-        ratesFromAPI = true;
-
-
-        console.log(
-            "ИТОГОВЫЕ КУРСЫ:",
-            RATES
-        );
-
-
-        /* =================================================
-           STATUS SUCCESS
-        ================================================= */
-
-        status.textContent =
-            "Telegram ✓";
-
-        status.className =
-            "status success";
-
-
-        telegramStatus.innerHTML =
-            "✅ Курсы успешно получены с сервера";
-
-
-        if(data.updatedAt){
-
-            telegramStatus.innerHTML +=
-                "<br>Обновлено: " +
-                escapeHtml(
-                    formatDate(
-                        data.updatedAt
-                    )
-                );
-
-        }
-
-
-        if(data.postId){
-
-            telegramStatus.innerHTML +=
-                "<br>Telegram post: " +
-                escapeHtml(
-                    String(
-                        data.postId
-                    )
-                );
-
-        }
-
-
-        /*
-           Обновляем интерфейс.
-        */
-
-        updateRatesUI();
-
-        updateCarRate();
-
-
-    }catch(error){
-
-
-        console.error(
-            "ОШИБКА API:",
-            error
-        );
-
-
-        ratesFromAPI = false;
-
-
-        status.textContent =
-            "Резервные курсы";
-
-        status.className =
-            "status error";
-
-
-        let message =
-            "Не удалось получить курсы.";
-
-
-        if(
-            error &&
-            error.name === "AbortError"
-        ){
-
-            message =
-                "Сервер Render не ответил за 15 секунд.";
-
-        }else if(
-            error &&
-            error.message
-        ){
-
-            message =
-                error.message;
-
-        }
-
-
-        telegramStatus.innerHTML =
-            "⚠️ " +
-            escapeHtml(message) +
-            "<br>Используются резервные курсы.";
-
-
-        /*
-           Возвращаем fallback.
-        */
-
-        RATES = {
-            ...FALLBACK_RATES
-        };
-
-
-        updateRatesUI();
-
-        updateCarRate();
-
-
-    }finally{
-
-
-        button.disabled = false;
-
-        button.textContent =
-            "Обновить";
-
-    }
-
-}
-
 
 /* =========================================================
    FORMAT DATE
@@ -2282,6 +1955,13 @@ function updateRatesUI(){
             RATES.USD_IDUBID
         );
 
+    document.getElementById(
+        "rateEUR"
+    ).textContent =
+        moneyRate(
+            RATES.EUR
+        );
+
 
     document.getElementById(
         "rateJPYSWIFT"
@@ -2353,23 +2033,11 @@ function updateRatesUI(){
    GET RATE
 ========================================================= */
 
-function getRate(
-    currency
-){
-
-    if(currency === "RUB"){
-
-        return 1;
-
-    }
-
-
-    return (
-        Number(
-            RATES[currency]
-        ) || 0
-    );
-
+function getRate(currency){
+    if(currency === "RUB") return 1;
+    const manual=inputRateValue(currency);
+    if(manual>0) return manual;
+    return Number(RATES[currency]) || 0;
 }
 
 
@@ -2437,8 +2105,13 @@ function updateCarRate(){
     }
 
 
+    const sourceText = "Вручную";
+
+
     source.textContent =
-        "Источник: вручную • " +
+        "Источник: " +
+        sourceText +
+        " • " +
         currency;
 
 }
@@ -2448,16 +2121,19 @@ function updateCarRate(){
    EVENTS
 ========================================================= */
 
-document
-    .getElementById(
-        "priceCurrency"
-    )
-    .addEventListener(
-        "change",
-        updateCarRate
-    );
+document.getElementById("priceCurrency").addEventListener("change", updateCarRate);
 
+Object.values(MANUAL_INPUT_IDS).forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.addEventListener("input",()=>{
+        RATES=readManualRates();
+        updateRatesUI();
+        updateCarRate();
+    });
+});
 
+document.getElementById("saveRatesBtn").addEventListener("click",saveManualRates);
+document.getElementById("resetRatesBtn").addEventListener("click",resetManualRates);
 
 /* =========================================================
    CUSTOMS FEE
@@ -2825,54 +2501,15 @@ function getCustomsDuty({
    EXCISE
 ========================================================= */
 
-function getExcise(
-    power,
-    owner,
-    engine
-){
-
-    /*
-       Акциз только для юридических лиц.
-    */
-
-    if(owner !== "legal"){
-
-        return 0;
-
-    }
-
-
-    /*
-       Для электромобиля ДВС-акциз не применяем.
-    */
-
-    if(engine === "ev"){
-
-        return 0;
-
-    }
-
-
-    if(power <= 90)
-        return 0;
-
-    if(power <= 150)
-        return power * 64;
-
-    if(power <= 200)
-        return power * 613;
-
-    if(power <= 300)
-        return power * 1004;
-
-    if(power <= 400)
-        return power * 1711;
-
-    if(power <= 500)
-        return power * 1771;
-
+function getExcise(power, owner, engine){
+    // Акцизные ставки 2026 года.
+    if(power <= 90) return 0;
+    if(power <= 150) return power * 64;
+    if(power <= 200) return power * 613;
+    if(power <= 300) return power * 1004;
+    if(power <= 400) return power * 1711;
+    if(power <= 500) return power * 1771;
     return power * 1829;
-
 }
 
 
@@ -2880,26 +2517,15 @@ function getExcise(
    VAT
 ========================================================= */
 
-function getVAT(
-    priceRub,
-    dutyRub,
-    excise,
-    owner
-){
-
-    if(owner !== "legal"){
-
+function getVAT(priceRub, dutyRub, excise, owner, engine){
+    // В 2026 году основная ставка НДС — 22%.
+    // Для ДВС/гибридов ввоз физлицом для личного использования
+    // не облагается НДС в этой модели. Для EV НДС применяется
+    // и к физлицу, и к юрлицу.
+    if(engine !== "ev" && owner === "phys"){
         return 0;
-
     }
-
-
-    return (
-        priceRub +
-        dutyRub +
-        excise
-    ) * .20;
-
+    return (priceRub + dutyRub + excise) * 0.22;
 }
 
 
@@ -2907,14 +2533,81 @@ function getVAT(
    UTILIZATION
 ========================================================= */
 
-function getUtilizationFee({
+function getUtilizationFee({owner, age, engine, power, volume}){
+    const base = 20000;
+    const old = age === "5_7" || age === "more_7";
+    const idx = old ? 1 : 0;
+    const personal = owner === "phys";
 
-    owner,
-    age,
-    engine,
-    power,
-    volume
+    // Электромобили и последовательные гибриды: коэффициент по мощности.
+    if(engine === "ev" || engine === "series_hybrid"){
+        const rows = personal ? [
+            [80,[0.17,0.26]],[100,[49.56,82.08]],[130,[65.88,95.64]],
+            [160,[78,111.36]],[190,[92.4,129.72]],[220,[109.68,151.2]],
+            [250,[129.96,176.16]],[280,[153.96,205.2]],[Infinity,[182.4,239.04]]
+        ] : [
+            [80,[40.04,70.44]],[100,[49.56,82.08]],[130,[65.88,95.64]],
+            [160,[78,111.36]],[190,[92.4,129.72]],[220,[109.68,151.2]],
+            [250,[129.96,176.16]],[280,[153.96,205.2]],[Infinity,[182.4,239.04]]
+        ];
+        for(const [limit, coeff] of rows){
+            if(power <= limit) return base * coeff[idx];
+        }
+    }
 
+    // ДВС. Таблицы 2026 года: до 160 л.с. льгота для личного ввоза
+    // сохраняется при объёме до 3000 см³.
+    const data = [
+        {max:1000, p:[
+            [160,[0.17,0.26]],[190,[15.36,28.43]],[220,[15.84,29.28]],
+            [250,[16.2,30.12]],[Infinity,[17.28,30.12]]
+        ], c:[
+            [160,[14.88,27.6]],[190,[15.36,28.43]],[220,[15.84,29.28]],
+            [250,[16.2,30.12]],[Infinity,[17.28,30.12]]
+        ]},
+        {max:2000, p:[
+            [160,[0.17,0.26]],[190,[45,74.64]],[220,[47.64,79.2]],[250,[50.52,83.88]],
+            [280,[57.12,91.92]],[310,[64.56,100.56]],[340,[72.96,110.16]],
+            [370,[83.16,120.6]],[400,[94.8,132]],[430,[108,144.6]],
+            [460,[123.24,158.4]],[500,[140.4,173.4]],[Infinity,[160.08,189.84]]
+        ], c:[
+            [160,[40.04,70.44]],[190,[45,74.64]],[220,[47.64,79.2]],[250,[50.52,83.88]],
+            [280,[57.12,91.92]],[310,[64.56,100.56]],[340,[72.96,110.16]],
+            [370,[83.16,120.6]],[400,[94.8,132]],[430,[108,144.6]],
+            [460,[123.24,158.4]],[500,[140.4,173.4]],[Infinity,[160.08,189.84]]
+        ]},
+        {max:3000, p:[
+            [160,[0.17,0.26]],[190,[115.34,172.8]],[220,[118.2,175.08]],[250,[120.12,177.6]],
+            [280,[126,183]],[310,[131.04,188.52]],[340,[136.32,193.68]],
+            [370,[141.72,199.08]],[400,[147.48,204.72]],[430,[153.36,210.48]],
+            [460,[159.48,216.36]],[500,[165.84,222.36]],[Infinity,[172.44,228.6]]
+        ], c:[
+            [160,[112.52,170.36]],[190,[115.34,172.8]],[220,[118.2,175.08]],[250,[120.12,177.6]],
+            [280,[126,183]],[310,[131.04,188.52]],[340,[136.32,193.68]],
+            [370,[141.72,199.08]],[400,[147.48,204.72]],[430,[153.36,210.48]],
+            [460,[159.48,216.36]],[500,[165.84,222.36]],[Infinity,[172.44,228.6]]
+        ]},
+        {max:3500, p:[
+            [160,[129.2,197.81]],[190,[131.76,200.04]],[220,[134.4,202.2]],[250,[137.16,204.36]],
+            [280,[140.52,207.24]],[310,[144,212.4]],[340,[151.92,217.8]],
+            [370,[160.32,224.28]],[400,[169.2,231]],[430,[178.44,237.96]],
+            [460,[188.28,245.04]],[500,[198.6,252.48]],[Infinity,[209.52,260.04]]
+        ], c:null},
+        {max:Infinity, p:[
+            [160,[164.53,216.29]],[190,[167.28,219.48]],[220,[170.16,222.84]],[250,[173.04,226.2]],
+            [280,[176.52,231.36]],[310,[180,236.64]],[340,[186.36,249.6]],
+            [370,[192.88,263.4]],[400,[199.68,277.92]],[430,[206.64,293.16]],
+            [460,[213.84,309.36]],[500,[221.28,326.4]],[Infinity,[229.08,344.28]]
+        ], c:null}
+    ];
+
+    const group = data.find(x => volume <= x.max);
+    const rows = personal ? group.p : (group.c || group.p);
+
+    for(const [limit, coeff] of rows){
+        if(power <= limit) return base * coeff[idx];
+    }
+    return 0;
 }){
 
 
@@ -3121,7 +2814,7 @@ function calculate(){
     */
 
     const eurRate =
-        96.8601;
+        Number(RATES.EUR) || 100.2998;
 
 
     const currency =
@@ -3285,7 +2978,8 @@ function calculate(){
             priceRub,
             dutyRub,
             excise,
-            owner
+            owner,
+            engine
         );
 
 
@@ -3417,7 +3111,7 @@ function calculate(){
 
 
         addDetail(
-            "НДС 20%",
+            "НДС 22%",
             vat
         );
 
@@ -3625,97 +3319,31 @@ function escapeHtml(
 }
 
 
-
-/* =========================================================
-   MANUAL RATES
-========================================================= */
-
-const MANUAL_RATE_KEYS = [
-    "USD_SWIFT","USD_IDUBID","JPY_SWIFT","JPY_INTERNAL","JPY_CASH",
-    "JPY_QR","KRW","AED","CNY","THB"
-];
-
-const MANUAL_STORAGE_KEY = "loyaltyswift_manual_rates_v2";
-
-function rawFromRate(key, value){
-    const n = Number(value) || 0;
-    if(key.startsWith("JPY")) return n * 100;
-    if(key === "KRW") return n * 1000;
-    return n;
-}
-
-function rateFromRaw(key, value){
-    const n = Number(value) || 0;
-    if(key.startsWith("JPY")) return n / 100;
-    if(key === "KRW") return n / 1000;
-    return n;
-}
-
-function initManualRates(){
-    let saved = {};
-    try { saved = JSON.parse(localStorage.getItem(MANUAL_STORAGE_KEY) || "{}"); } catch(e) {}
-
-    MANUAL_RATE_KEYS.forEach(key => {
-        const input = document.getElementById("manual_" + key);
-        if(!input) return;
-        const raw = saved[key] ?? rawFromRate(key, FALLBACK_RATES[key]);
-        input.value = Number(raw).toFixed(2);
-        input.addEventListener("input", () => {
-            applyManualRates(false);
-        });
-    });
-
-    applyManualRates(false);
-}
-
-function applyManualRates(save){
-    const values = {};
-    MANUAL_RATE_KEYS.forEach(key => {
-        const input = document.getElementById("manual_" + key);
-        const raw = Number(input?.value);
-        if(Number.isFinite(raw) && raw > 0){
-            values[key] = raw;
-            RATES[key] = rateFromRaw(key, raw);
-        }
-    });
-
-    if(save){
-        localStorage.setItem(MANUAL_STORAGE_KEY, JSON.stringify(values));
-        const status = document.getElementById("manualRatesStatus");
-        if(status){ status.textContent = "Сохранено"; status.className = "status success"; }
-    }
-
-    ratesFromAPI = false;
-    updateRatesUI();
-    updateCarRate();
-}
-
-function resetManualRates(){
-    localStorage.removeItem(MANUAL_STORAGE_KEY);
-    MANUAL_RATE_KEYS.forEach(key => {
-        const input = document.getElementById("manual_" + key);
-        if(input) input.value = Number(rawFromRate(key, FALLBACK_RATES[key])).toFixed(2);
-    });
-    applyManualRates(true);
-}
-
 /* =========================================================
    START
 ========================================================= */
 
-document.addEventListener("DOMContentLoaded", () => {
-    initManualRates();
+document.addEventListener("DOMContentLoaded",()=>{
+    loadManualRates();
     updateRatesUI();
     updateCarRate();
-    document.getElementById("saveManualRates")?.addEventListener("click", () => applyManualRates(true));
-    document.getElementById("resetManualRates")?.addEventListener("click", resetManualRates);
 });
-
-
 </script>
 
 
 
+<script>
+(function(){
+const status=document.getElementById("courseCatalogStatus"),current=document.getElementById("courseCurrentImage"),currentDate=document.getElementById("courseCurrentDate"),history=document.getElementById("courseHistory"),lightbox=document.getElementById("courseLightbox"),lightboxImage=document.getElementById("courseLightboxImage"),openBtn=document.getElementById("courseOpenBtn"),telegramBtn=document.getElementById("courseTelegramBtn"),closeBtn=document.getElementById("courseLightboxClose"),prevBtn=document.getElementById("coursePrev"),nextBtn=document.getElementById("courseNext");
+let photos=[],photoIndex=0;
+function esc(v){return String(v??"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function openPhoto(i){if(!photos.length)return;photoIndex=Math.max(0,Math.min(i,photos.length-1));lightboxImage.src=photos[photoIndex].url;lightbox.classList.add("show")}
+function closePhoto(){lightbox.classList.remove("show")}
+function render(data){photos=Array.isArray(data&&data.images)?data.images:[];if(!photos.length){status.textContent="Нет фотографий";history.innerHTML='<div class="course-empty">Фотографии пока не загружены.</div>';current.removeAttribute("src");currentDate.textContent="Ожидание публикации…";return}status.textContent="Обновлено";current.src=photos[0].url;currentDate.textContent=photos[0].date?"Последнее обновление: "+photos[0].date:"Последняя публикация";history.innerHTML=photos.slice(1,7).map((x,i)=>`<div class="course-card" data-index="${i+1}"><img src="${esc(x.url)}" alt="Курсы Loyalty Swift" loading="lazy"><div class="course-card-info">${esc(x.date||"Публикация")}</div></div>`).join("");history.querySelectorAll(".course-card").forEach(c=>c.addEventListener("click",()=>openPhoto(Number(c.dataset.index))))}
+async function loadPhotos(){try{const r=await fetch("/api/course-images?limit=7&_="+Date.now(),{cache:"no-store",headers:{"Accept":"application/json"}});if(!r.ok)throw new Error("HTTP "+r.status);render(await r.json())}catch(e){console.warn("Каталог фотографий:",e);status.textContent="Ожидание сервера"}}
+current.addEventListener("click",()=>openPhoto(0));openBtn.addEventListener("click",()=>openPhoto(0));telegramBtn.addEventListener("click",()=>window.open("https://t.me/LoyaltySwift","_blank","noopener"));closeBtn.addEventListener("click",closePhoto);prevBtn.addEventListener("click",()=>openPhoto((photoIndex-1+photos.length)%photos.length));nextBtn.addEventListener("click",()=>openPhoto((photoIndex+1)%photos.length));lightbox.addEventListener("click",e=>{if(e.target===lightbox)closePhoto()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closePhoto();if(e.key==="ArrowLeft"&&lightbox.classList.contains("show"))prevBtn.click();if(e.key==="ArrowRight"&&lightbox.classList.contains("show"))nextBtn.click()});loadPhotos();setInterval(loadPhotos,300000);
+})();
+</script>
 
 </body>
 
