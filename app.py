@@ -135,40 +135,83 @@ def parse_public_telegram_page(html: str) -> list[dict[str, Any]]:
     return result[:PUBLIC_SYNC_LIMIT]
 
 
+def _download_public_image(url: str, headers: dict[str, str], attempts: int = 3) -> bytes | None:
+    """Download one Telegram public image without breaking the whole sync."""
+    last_error = None
+    for attempt in range(1, attempts + 1):
+        try:
+            response = requests.get(url, headers=headers, timeout=45, allow_redirects=True)
+            if response.status_code == 200:
+                content_type = (response.headers.get("content-type") or "").lower()
+                if content_type.startswith("image/") and response.content:
+                    return response.content
+                raise ValueError(f"Not an image: {content_type}")
+            last_error = RuntimeError(f"HTTP {response.status_code}")
+        except Exception as exc:
+            last_error = exc
+        if attempt < attempts:
+            time.sleep(2 * attempt)
+    print("PHOTO DOWNLOAD FAILED:", repr(last_error), url)
+    return None
+
+
 def sync_public_course_photos() -> dict[str, Any]:
-    headers = {"User-Agent": "Mozilla/5.0 (compatible; LoyaltySwiftCourseCatalog/1.0)"}
-    r = requests.get(PUBLIC_CHANNEL_URL, headers=headers, timeout=30)
-    r.raise_for_status()
-    found = parse_public_telegram_page(r.text)
+    """Safe public Telegram sync: one bad photo never destroys the catalog."""
+    headers = {
+        "User-Agent": "Mozilla/5.0 (compatible; LoyaltySwiftCourseCatalog/1.1)",
+        "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+    }
+    page = requests.get(PUBLIC_CHANNEL_URL, headers=headers, timeout=30)
+    page.raise_for_status()
+    found = parse_public_telegram_page(page.text)
+
     old = load_course_index()
-    old_by_id = {str(x.get("id")): x for x in old}
+    old_by_id = {str(x.get("id")): x for x in old if x.get("id") is not None}
+    downloaded = failed = 0
     changed = False
 
     for item in found:
         pid = str(item["id"])
         filename = f"{pid}.jpg"
         local_path = COURSE_DIR / filename
-        if not local_path.exists():
-            img = requests.get(item["remoteUrl"], headers=headers, timeout=45)
-            img.raise_for_status()
-            content_type = (img.headers.get("content-type") or "").lower()
-            if not content_type.startswith("image/"):
-                continue
-            local_path.write_bytes(img.content)
-            changed = True
-        old_by_id[pid] = {
-            **item,
-            "url": f"/course-media/{filename}",
-        }
 
+        if local_path.exists() and local_path.stat().st_size > 0:
+            old_by_id[pid] = {**item, "url": f"/course-media/{filename}"}
+            continue
+
+        image_bytes = _download_public_image(item["remoteUrl"], headers, attempts=3)
+        if not image_bytes:
+            failed += 1
+            # Never remove an already working catalog entry because Telegram CDN failed.
+            continue
+
+        try:
+            tmp_path = local_path.with_suffix(".tmp")
+            tmp_path.write_bytes(image_bytes)
+            tmp_path.replace(local_path)
+            old_by_id[pid] = {**item, "url": f"/course-media/{filename}"}
+            downloaded += 1
+            changed = True
+        except Exception as exc:
+            failed += 1
+            print("PHOTO SAVE FAILED:", pid, repr(exc))
+
+    # Preserve all previously downloaded photos during temporary Telegram failures.
     merged = list(old_by_id.values())
     merged.sort(key=lambda x: int(str(x.get("id", "0"))) if str(x.get("id", "0")).isdigit() else 0, reverse=True)
     merged = merged[:50]
     if merged != old:
         save_course_index(merged)
         changed = True
-    return {"ok": True, "found": len(found), "stored": len(merged), "changed": changed}
 
+    return {
+        "ok": True,
+        "found": len(found),
+        "stored": len(merged),
+        "downloaded": downloaded,
+        "failed": failed,
+        "changed": changed,
+    }
 
 def public_sync_loop() -> None:
     # Background polling is used in addition to the API-triggered sync below.
@@ -416,12 +459,15 @@ def set_webhook() -> dict[str, Any]:
 
 
 @app.get("/api/course-images")
-async def course_images():
+async def course_images(limit: int = 7):
+    # Return saved images even if Telegram is temporarily unavailable.
     try:
-        await asyncio.to_thread(sync_public_course_photos)
+        result = await asyncio.to_thread(sync_public_course_photos)
+        print("Course sync:", result)
     except Exception as exc:
         print("Course API sync failed:", repr(exc))
-    return JSONResponse({"images": load_course_index()[:7]})
+    limit = max(1, min(int(limit), 50))
+    return JSONResponse({"images": load_course_index()[:limit]})
 
 # Serve the existing HTML calculator from the same origin, so /api/rates works
 # without CORS changes.
